@@ -1,0 +1,17 @@
+.env
+.gradle/
+build/
+**/build/
+!**/src/**/build/
+
+# Puzzle inputs and the answers they produce are per-account; do not redistribute them.
+inputs/
+answers/
+
+# IDE and OS noise
+.idea/
+*.iml
+.DS_Store
+
+# Gradle wrapper jar is source, not an artifact.
+!gradle/wrapper/gradle-wrapper.jar
