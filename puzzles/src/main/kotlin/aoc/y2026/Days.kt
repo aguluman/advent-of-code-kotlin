@@ -4,5 +4,6 @@ import aoc.DayFactory
 
 /** Registered days. `make new` adds one line at the marker. */
 val days2026: Map<Int, DayFactory> = mapOf(
+    1 to ::Day01,
     // make new: days
 )
