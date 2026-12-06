@@ -1,5 +1,6 @@
 package aoc.cli
 
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -18,11 +19,22 @@ class ConfigTest {
 
     @Test
     fun environmentBeatsTheFile() {
-        val config = Config(
-            mapOf("AOC_SESSION" to "from-file", "AOC_USER_AGENT" to "agent"),
-        )
-        assertEquals("from-file", config.session)
-        assertEquals("agent", config.userAgent)
+        val file = Files.createTempFile("aoc", ".env").toFile()
+        file.deleteOnExit()
+        file.writeText("AOC_SESSION=from-file\nAOC_USER_AGENT=file-agent\n")
+
+        val config = Config.load(file, mapOf("AOC_SESSION" to "from-environment"))
+        assertEquals("from-environment", config.session)
+        assertEquals("file-agent", config.userAgent)
+    }
+
+    @Test
+    fun aBlankEnvironmentValueDoesNotEraseTheFile() {
+        val file = Files.createTempFile("aoc", ".env").toFile()
+        file.deleteOnExit()
+        file.writeText("AOC_SESSION=from-file\n")
+
+        assertEquals("from-file", Config.load(file, mapOf("AOC_SESSION" to "  ")).session)
     }
 
     @Test

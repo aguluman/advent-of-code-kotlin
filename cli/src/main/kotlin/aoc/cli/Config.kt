@@ -16,7 +16,10 @@ internal class Config(private val values: Map<String, String>) {
     companion object {
         fun load(file: File, environment: Map<String, String> = System.getenv()): Config {
             val fromFile = if (file.isFile) file.readLines().mapNotNull(::entry).toMap() else emptyMap()
-            return Config(fromFile + environment.filterKeys { it.startsWith("AOC_") })
+            val fromEnvironment = environment
+                .filterKeys { it.startsWith("AOC_") }
+                .filterValues { it.isNotBlank() }
+            return Config(fromFile + fromEnvironment)
         }
 
         /** `KEY=value`, skipping blanks and comments, with one pair of surrounding quotes removed. */
