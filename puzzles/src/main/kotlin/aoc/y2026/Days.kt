@@ -6,5 +6,6 @@ import aoc.DayFactory
 val days2026: Map<Int, DayFactory> = mapOf(
     1 to ::Day01,
     2 to ::Day02,
+    3 to ::Day03,
     // make new: days
 )
