@@ -11,5 +11,6 @@ val days2026: Map<Int, DayFactory> = mapOf(
     5 to ::Day05,
     6 to ::Day06,
     7 to ::Day07,
+    8 to ::Day08,
     // make new: days
 )
